@@ -1,0 +1,115 @@
+@import "tailwindcss";
+
+:root {
+  --bg-obsidian: #090616;
+  --bg-forest: #100B24;
+  --glass-surface: rgba(15, 10, 32, 0.66);
+  --glass-surface-strong: rgba(15, 10, 32, 0.80);
+  --glass-border: rgba(216, 180, 254, 0.16);
+  --glass-border-bright: rgba(196, 181, 253, 0.40);
+  --accent-indigo: #6366f1;
+  --accent-violet: #8b5cf6;
+  --accent-rose: #e879f9;
+  --accent-gold: #f59e0b;
+  --text-pearl: #f8fafc;
+  --text-mist: #cbd5e1;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background-color: var(--bg-obsidian);
+  color: var(--text-pearl);
+  font-family: var(--font-body), system-ui, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: var(--font-display), system-ui, sans-serif;
+}
+
+.font-mono-code {
+  font-family: var(--font-mono), ui-monospace, monospace;
+}
+
+.aurora-glass {
+  background: var(--glass-surface);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  box-shadow:
+    0 20px 50px rgba(6, 3, 16, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.aurora-glass-strong {
+  background: var(--glass-surface-strong);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid var(--glass-border);
+  box-shadow:
+    0 24px 60px rgba(6, 3, 16, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.aurora-pill-active {
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.34), rgba(139, 92, 246, 0.30), rgba(232, 121, 249, 0.22));
+  border: 1px solid rgba(196, 181, 253, 0.58);
+  box-shadow: 0 0 28px rgba(139, 92, 246, 0.30);
+}
+
+@keyframes driftSlow {
+  0% {
+    transform: translate3d(-4%, -2%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(5%, 4%, 0) scale(1.08);
+  }
+  100% {
+    transform: translate3d(-4%, -2%, 0) scale(1);
+  }
+}
+
+@keyframes driftReverse {
+  0% {
+    transform: translate3d(4%, 3%, 0) scale(1.04);
+  }
+  50% {
+    transform: translate3d(-5%, -3%, 0) scale(0.96);
+  }
+  100% {
+    transform: translate3d(4%, 3%, 0) scale(1.04);
+  }
+}
+
+.ambient-aurora-a {
+  animation: driftSlow 16s ease-in-out infinite;
+}
+
+.ambient-aurora-b {
+  animation: driftReverse 20s ease-in-out infinite;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+  .aurora-glass,
+  .aurora-glass-strong {
+    background: #ffffff !important;
+    border: 1px solid #cbd5e1 !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+  }
+}
